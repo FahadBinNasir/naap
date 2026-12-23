@@ -1,0 +1,26 @@
+services:
+  api:
+    image: node:24-bookworm-slim
+    user: "1000:1000"
+    working_dir: /app
+    command: ["node", "server.mjs", "serve"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 192m
+    environment:
+      NAAP_BIND: 0.0.0.0
+      NAAP_DB: /data/ledger.sqlite
+      NAAP_OFFLINE_HOURS: "24"
+    volumes:
+      - ./server.mjs:/app/server.mjs:ro
+      - ./ledger.mjs:/app/ledger.mjs:ro
+      - ./private:/data
+    networks:
+      proxy:
+        aliases: [naap-ledger]
+networks:
+  proxy:
+    external: true
+    name: stack_default

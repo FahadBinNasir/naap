@@ -1,0 +1,7 @@
+{
+  "name": "naap-backend",
+  "private": true,
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  }
+}

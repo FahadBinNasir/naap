@@ -31,3 +31,5 @@ Download the repository, extract it and open [preview/index.html](preview/index.
 React Native with Expo is the mobile framework. Hosting, billing and release channels remain open. The files under preview are a design reference. See [product requirements](docs/product.md) and [in-app updates](docs/updates.md).
 
 The [app icon](assets/Naap-icon.svg) is available as SVG and PNG. Third-party notices for Lucide and Noto Sans Arabic are in [licenses](licenses/).
+
+See [manual activation](docs/activation.md) for live subscription checks, operator commands and deployment. Expo Go defaults to the demo. Release builds require activation.

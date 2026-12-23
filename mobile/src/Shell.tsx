@@ -1,3 +1,4 @@
+import { live, useLive, LivePlan } from './Live';
 import React, { useEffect, useState, useRef } from 'react';
 import {
   Alert,
@@ -62,13 +63,23 @@ const titles: Record<string, [string, string]> = {
   signup: ['نیا اکاؤنٹ', 'Sign up'],
   otp: ['تصدیق', 'Verification'],
 };
-const writes = ['add', 'edit', 'family', 'photos', 'order', 'measure', 'details', 'review'];
+const writes = [
+  'restore',
+  'add',
+  'edit',
+  'family',
+  'photos',
+  'order',
+  'measure',
+  'details',
+  'review',
+];
 const signedOutRoutes = ['welcome', 'login', 'otp', 'transfer', 'signup'];
 const root = { screen: 'home' };
 export default function Shell() {
   const [db, update] = useState(load),
     latest = useRef(db);
-  const [a, sessionState] = useState(session),
+  const [a, sessionState] = useState(() => (live ? { ...session(), signedOut: false } : session())),
     account = useRef(a);
   const [routes, navigate] = useState<Route[]>([a.signedOut ? { screen: 'welcome' } : root]);
   const [connected, network] = useState(false),
@@ -88,7 +99,12 @@ export default function Shell() {
       clearInterval(timer);
     };
   }, []);
-  const { locked, expired, grace, online } = access(a, connected);
+  const active = useLive(connected);
+  const isLocked = () => (live ? active.locked() : access(account.current, connected).locked);
+  const locked = isLocked();
+  const { expired, grace, online } = live
+    ? { expired: false, grace: false, online: connected }
+    : access(a, connected);
   const c = theme(db.english, db.large, db.dark);
   const t: Props['t'] = (u, e) => (db.english ? e : u);
   const notify = (msg: string) =>
@@ -115,7 +131,7 @@ export default function Shell() {
     }
   };
   useEffect(() => {
-    if (online && !expired && !a.signedOut) {
+    if (!live && online && !expired && !a.signedOut) {
       const d = new Date(today() + 'T12:00:00Z');
       d.setUTCDate(d.getUTCDate() + 7);
       const date = d.toISOString().slice(0, 10);
@@ -124,7 +140,7 @@ export default function Shell() {
   }, [online, expired, a.signedOut, a.offlineUntil, today()]);
   const save: Props['save'] = (patch) => {
     if (
-      (account.current.signedOut || access(account.current, connected).locked) &&
+      (account.current.signedOut || isLocked()) &&
       Object.keys(patch).some((k) => !['english', 'large', 'dark'].includes(k))
     )
       return false;
@@ -150,7 +166,7 @@ export default function Shell() {
   }, [routes.length]);
   const go: Props['go'] = (screen, args = {}) => {
     if (account.current.signedOut && !signedOutRoutes.includes(screen)) screen = 'welcome';
-    if (access(account.current, connected).locked && writes.includes(screen)) screen = 'plan';
+    if (isLocked() && writes.includes(screen)) screen = 'plan';
     const target = { ...args, screen };
     navigate((stack) => {
       if (screen === 'home' || screen === 'welcome') return [target];
@@ -192,7 +208,7 @@ export default function Shell() {
       { text: t('پرانا مٹائیں', 'Discard & start'), style: 'destructive', onPress: create },
     ]);
   };
-  const raw = routes[routes.length - 1];
+  const raw = live && !active.record ? { screen: 'plan' } : routes[routes.length - 1];
   const route = locked && writes.includes(raw.screen) ? { screen: 'plan' } : raw;
   const s = route.screen;
   const p: Props = { db, route, readonly: locked, save, start, t, go, back, notify };
@@ -207,6 +223,7 @@ export default function Shell() {
     },
   };
   const restore = (data: Data) => {
+    if (isLocked()) return false;
     try {
       persist(latest.current, data, true);
       latest.current = data;
@@ -252,7 +269,7 @@ export default function Shell() {
       case 'updates':
         return <UpdatePage {...p} />;
       default:
-        return <Access p={p} auth={auth} />;
+        return live ? <LivePlan state={active} t={t} /> : <Access p={p} auth={auth} />;
     }
   }
   const title =
@@ -305,7 +322,7 @@ export default function Shell() {
                 <Label bold size={19} numberOfLines={1} style={{ flex: 1, paddingHorizontal: 6 }}>
                   {title}
                 </Label>
-                {a.signedOut ? (
+                {a.signedOut || (live && !active.record) ? (
                   <Pressable onPress={() => save({ english: !db.english })} style={{ padding: 12 }}>
                     <Label bold>{t('EN', 'اردو')}</Label>
                   </Pressable>

@@ -4,14 +4,16 @@ An Urdu-first measurement register for tailors. The goal is to keep a shop worki
 
 ## Live phone preview
 
-The mobile folder contains the Expo SDK 58 TypeScript home screen preview. The existing HTML design preview is separate.
+The mobile folder contains the Expo SDK 58 TypeScript Android pilot. The existing HTML design preview is separate.
 
 1. Install Expo Go compatible with SDK 58 from https://expo.dev/go on your phone. Connect both devices to the same trusted Wi-Fi.
 2. From the repository root run `cd mobile`. On a fresh checkout install dependencies with `npm ci`.
 3. Run `npm start -- --go --lan` and scan the terminal QR code using Expo Go on Android.
-4. Look for the Urdu home screen with three illustrated actions. Buttons show preview messages only. Save changes to `mobile/App.tsx` to see Fast Refresh. Keep Metro running while testing. Press Ctrl+C in its terminal to stop it.
+4. Look for the Urdu home screen with three illustrated actions. Try saving a fractional measurement, finding a customer or attaching a photo. See the [device checklist and release gates](docs/pilot.md). Keep Metro running while testing. Press Ctrl+C in its terminal to stop it.
 
 If Windows blocks the connection, allow Node.js on your trusted private network only. Avoid public Wi-Fi and guest networks with client isolation.
+
+**Use fictional data.** The mobile app saves locally in SQLite. Export an encrypted .naap file and keep the recovery key separately. There is no automatic cloud backup. Sign-in, payments, subscription checks and SMS are simulations.
 
 ## Try the HTML preview
 

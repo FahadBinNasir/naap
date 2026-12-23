@@ -6,7 +6,7 @@ let en = false,
   raf = 0,
   visible = false;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let playing = !reduced.matches;
+let playing = false;
 const t = (u, e) => (en ? e : u);
 const labels = [...document.querySelectorAll('[data-en]')].map((el) => [el, el.textContent]);
 const marks = [
@@ -170,6 +170,7 @@ function language(english) {
   switcher.textContent = t('English', 'اردو');
   switcher.lang = t('en', 'ur');
   $('#demo').setAttribute('aria-label', t('ناپ کی جھلک', 'Naap demo'));
+  updatePart();
   frame = -1;
   draw();
   sync();
@@ -189,18 +190,114 @@ $('#toggle').onclick = () => {
   playing = !playing;
   sync();
 };
-$('#watch').onclick = () => {
-  elapsed = 0;
-  playing = true;
-  draw();
-  sync();
-  $('#toggle').focus({ preventScroll: true });
-  $('#demo').scrollIntoView({ block: 'center' });
+const collars = [
+  'M176 38Q210 54 244 38L253 55 233 97 210 73 187 97 167 55Z M176 38L210 73 244 38',
+  'M176 38Q210 54 244 38L253 55Q210 95 167 55Z M210 47V75',
+  'M172 43Q210 55 248 43L253 55Q210 121 167 55Z M167 55Q210 105 253 55',
+];
+const marksSVG = [
+  'M16 56V392 M7 56H25 M7 392H25',
+  'M82 72L14 267 M73 69L92 76 M5 264L24 270',
+  'M104 20H316 M104 10V30 M316 10V30',
+  'M165 54Q210 108 255 54 M161 46L168 61M251 61L259 46',
+  'M127 167H293 M127 156V178 M293 156V178',
+  'M335 297L386 279 M332 289L338 305 M383 271L389 287',
+];
+const vals = ['43½', '25', '20', '15', '21', '10'];
+function highlight() {
+  const sel = $('.selection');
+  if (!sel) return;
+  const dash = [
+    'M24 56H165 M24 392H114',
+    'M82 72L104 77M14 267L38 271',
+    'M104 30V77M316 30V77',
+    '',
+    '',
+    '',
+  ][focusPart];
+  const shape = [
+    '',
+    'M104 77L38 271 78 285 126 167Q144 119 104 77Z',
+    'M104 77L167 55 253 55 316 77 302 97 122 97Z',
+    collars[collar],
+    'M126 143H294V189H126Z',
+    'M342 285L382 271 374 247 332 261Z',
+  ][focusPart];
+  $('.neck').innerHTML = '<path d="' + collars[collar] + '" fill="#fff9de"/>';
+  sel.innerHTML =
+    (shape ? '<path fill="#c13822" opacity=".18" stroke="none" d="' + shape + '"/>' : '') +
+    (dash ? '<path stroke-width="1.4" stroke-dasharray="4 5" d="' + dash + '"/>' : '') +
+    '<path d="' +
+    marksSVG[focusPart] +
+    '"/>';
+}
+
+let focusPart = 0,
+  collar = 0;
+const parts = [...document.querySelectorAll('[data-part]')];
+const kinds = [...document.querySelectorAll('[data-kind]')];
+const film = $('#film');
+
+function updatePart() {
+  highlight();
+  for (const el of parts) el.setAttribute('aria-pressed', Number(el.dataset.part) === focusPart);
+  for (const el of kinds) el.setAttribute('aria-pressed', Number(el.dataset.kind) === collar);
+  $('.kinds').hidden = focusPart !== 3;
+  $('.large').textContent = vals[focusPart] + '″';
+  $('#partNo').textContent = '0' + (focusPart + 1);
+  $('#part-name').textContent = parts[focusPart].querySelector('span').textContent;
+  $('#description').textContent = [
+    t('کندھے سے دامن تک۔', 'From the shoulder to the hem.'),
+    t('کندھے کی سلائی سے کف تک۔', 'From the shoulder seam to the cuff.'),
+    t('ایک کندھے سے دوسرے کندھے تک۔', 'From one shoulder seam to the other.'),
+    t('گلے کا انداز بدل کر دیکھیں۔', 'Try a different neckline.'),
+    t('بغل کے نیچے سے قمیص کی چوڑائی۔', 'Measured flat, just below the armholes.'),
+    t('کف کھول کر ایک سرے سے دوسرے تک۔', 'From edge to edge with the cuff open.'),
+  ][focusPart];
+  $('#prev').textContent = t('→', '←');
+  $('#next').textContent = t('←', '→');
+  $('#prev').setAttribute('aria-label', t('پچھلا ناپ', 'Previous measurement'));
+  $('#next').setAttribute('aria-label', t('اگلا ناپ', 'Next measurement'));
+  film.setAttribute('aria-label', t('ناپ کی جھلک', 'Naap demo'));
+  $('.close').setAttribute('aria-label', t('بند کریں', 'Close'));
+}
+function selectPart(i) {
+  focusPart = (i + parts.length) % parts.length;
+  updatePart();
+}
+// The SVG regions mirror the keyboard-accessible measurement buttons.
+$('.hits').onclick = (event) => {
+  if (event.target.hasAttribute('data-zone')) selectPart(Number(event.target.dataset.zone));
 };
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
+parts.forEach((part, i) => (part.onclick = () => selectPart(i)));
+kinds.forEach(
+  (kind, i) =>
+    (kind.onclick = () => {
+      collar = i;
+      updatePart();
+    }),
+);
+$('#prev').onclick = () => selectPart(focusPart - 1);
+$('#next').onclick = () => selectPart(focusPart + 1);
+
+for (const trigger of document.querySelectorAll('.watch,.preview')) {
+  trigger.onclick = () => {
+    film.showModal();
+    last = elapsed = 0;
+    frame = -1;
+    visible = playing = true;
+    draw();
+    sync();
+  };
+}
+$('.close').onclick = () => film.close();
+film.onclick = (e) => {
+  if (e.target === film) film.close();
+};
+film.onclose = () => {
+  visible = playing = false;
   sync();
-}).observe($('#demo'));
+};
 document.addEventListener('visibilitychange', sync);
 reduced.addEventListener('change', () => {
   if (reduced.matches) {

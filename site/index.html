@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#faf8f1" />
+    <meta name="theme-color" content="#faf2dc" />
     <title>ناپ — درزی کا رجسٹر | Naap for Android</title>
     <meta
       name="description"
       content="گاہکوں کے ناپ اور آرڈر اپنے فون پر محفوظ کریں۔ Naap is an Urdu and English tailoring register for Android."
     />
     <link rel="icon" href="art/logo.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=heritage" />
+    <script src="app.js?v=heritage" defer></script>
   </head>
   <body id="top">
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -32,126 +32,251 @@
         </symbol>
       </defs>
     </svg>
-    <header class="wrap">
-      <a class="brand" href="#top" dir="ltr"
-        ><img src="art/logo.svg" width="42" height="42" alt="" />Naap</a
-      >
-      <nav>
-        <a href="#install" data-en="How to install">انسٹال کرنے کا طریقہ</a
-        ><a href="#faq" data-en="FAQs">عام سوالات</a>
-      </nav>
-      <button id="language" type="button" dir="ltr">
-        <svg><use href="#world" /></svg><span lang="en">English</span>
-      </button>
+    <header class="mast">
+      <a href="#top" class="mark" dir="ltr">Naap<span aria-hidden="true">✦</span></a>
+      <div class="tools">
+        <a class="setup" href="#install" data-en="Installation">انسٹال کرنے کا طریقہ</a
+        ><button type="button" class="watch" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#play" /></svg
+          ><span data-en="App demo · 10s">ڈیمو · ۱۰ سیکنڈ</span>
+        </button>
+        <button id="language" class="language" dir="ltr">
+          <svg aria-hidden="true"><use href="#world" /></svg><span lang="en">English</span></button
+        ><a class="get" href="/Naap.apk" download="Naap.apk"
+          ><svg aria-hidden="true"><use href="#download" /></svg
+          ><span data-en="Download APK">ڈاؤن لوڈ</span></a
+        >
+      </div>
     </header>
     <main>
-      <section class="hero wrap">
-        <div class="intro">
-          <div class="eyebrow">
-            <svg viewBox="0 0 78 16">
-              <path d="M1 8h30" stroke-dasharray="3 4" />
-              <path d="M77 8Q34 3 34 8T77 8Z" fill="currentColor" />
-              <path d="M37 8h7" stroke="var(--paper)" /></svg
-            ><span data-en="For tailors in Pakistan">پاکستان کے درزیوں کے لیے</span>
+      <section class="heritage">
+        <div class="sign">
+          <div class="rubric">
+            <span>✦</span><b data-en="FOR THE TAILORS OF PAKISTAN">پاکستان کے درزیوں کے لیے</b
+            ><span>✦</span>
           </div>
-          <h1>
-            <span data-en="Your tailoring">درزی کا رجسٹر</span
-            ><span data-en="register,">اب آپ کی</span><em data-en="in your pocket.">جیب میں۔</em>
-          </h1>
-          <p
-            class="lead"
-            data-en="Save measurements, find a customer by name or phone, and track orders through delivery. Keep working offline, in Urdu or English."
-          >
-            ناپ محفوظ کریں، نام یا فون نمبر سے گاہک ڈھونڈیں اور آرڈر کا حساب رکھیں۔ انٹرنیٹ کے بغیر
-            بھی کام کریں، اردو یا انگریزی میں۔
-          </p>
-          <div class="actions">
-            <a class="cta" href="/Naap.apk" download="Naap.apk"
-              ><svg><use href="#download" /></svg
-              ><span data-en="Download APK">اے پی کے ڈاؤن لوڈ کریں</span></a
-            >
-            <button id="watch">
-              <svg><use href="#play" /></svg><span data-en="Watch 10s demo">۱۰ سیکنڈ کا ڈیمو</span>
-            </button>
-          </div>
-          <div class="meta">
-            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
-              <path
-                d="M1 18a11 11 0 0 1 5-9l-2-4 1.3-.7 2.1 4a12 12 0 0 1 9.2 0l2.1-4L20 5l-2 4a11 11 0 0 1 5 9Z"
-                fill="currentColor"
-                stroke="none"
-              />
-              <path d="M7 14h.1M17 14h.1" stroke="var(--paper)" stroke-width="2.2" /></svg
-            ><bdi dir="ltr" id="version">Android 7+ · v1.0.0 · 39.5 MB</bdi
-            ><span class="dot" aria-hidden="true">·</span
-            ><a href="#activation" data-en="Paid activation">ماہانہ فیس ضروری ہے</a>
-          </div>
-        </div>
-        <div class="visual" id="demo" role="group" aria-label="ناپ کی جھلک">
-          <div class="phone" aria-hidden="true">
-            <div class="screen">
-              <div class="status" dir="ltr">
-                <strong>9:41</strong><i></i
-                ><svg viewBox="0 0 50 14">
-                  <path d="M1 12h13V1Z" fill="currentColor" stroke="none" />
-                  <path d="M19 4q6-5 12 0m-10 3q4-3 8 0m-6 3q2-1.6 4 0" />
-                  <rect x="36" y="3" width="12" height="8" rx="1" />
-                  <path d="M39 7h6" stroke-width="4" />
-                </svg>
-              </div>
-              <div id="stage"></div>
-              <div class="homebar"></div>
+          <div class="trade">
+            <div>
+              <div class="trademark" aria-hidden="true">N<span>AA</span>P</div>
+              <div class="band" data-en="THE DIGITAL TAILOR’S REGISTER">درزیوں کا ڈیجیٹل رجسٹر</div>
+            </div>
+            <div class="press">
+              <img width="1360" height="907" fetchpriority="high" src="art/heritage.webp" alt="" />
             </div>
           </div>
-          <div class="player" dir="ltr">
-            <button type="button" id="toggle">
-              <svg><use href="#pause" /></svg>
-            </button>
-            <div class="track"><div id="progress"></div></div>
-            <span id="timer">0:00 / 0:10</span>
+          <div class="shop">
+            <h1>
+              <span data-en="You take the measurements.">ہنر آپ کا،</span>
+              <i data-en="Naap remembers.">ناپ یاد رکھنا ہمارا کام۔</i>
+            </h1>
+            <div class="actions">
+              <a class="explore" href="#bench"
+                ><span data-en="Explore a kameez">قمیص کا ناپ دیکھیں</span> ↓</a
+              ><button type="button" class="watch" aria-haspopup="dialog">
+                <svg aria-hidden="true"><use href="#play" /></svg
+                ><span data-en="App demo · 10s">ڈیمو · ۱۰ سیکنڈ</span>
+              </button>
+            </div>
+            <a class="meta" href="#install"
+              ><bdi dir="ltr">Android 7+ &nbsp; · &nbsp; 39.5 MB</bdi> &nbsp; / &nbsp;
+              <span data-en="Paid activation">ماہانہ فیس ضروری ہے</span></a
+            >
           </div>
-          <span
-            class="sr"
-            data-en="The demo shows a tailor saving a 43½-inch length under a customer’s name and finding it again in the register."
-            >ڈیمو میں درزی گاہک کے نام سے ساڑھے ۴۳ انچ لمبائی محفوظ کر کے رجسٹر میں دوبارہ دیکھتا
-            ہے۔</span
-          >
         </div>
       </section>
-      <div class="ruler wrap" aria-hidden="true"></div>
-      <section class="features wrap">
-        <article>
-          <img src="art/shirt.svg" width="80" height="80" alt="" />
-          <div>
-            <h2 data-en="Down to ¼ inch">چوتھائی انچ تک</h2>
-            <p data-en="Enter ¼, ½ or ¾ in a tap. Keep notes on collars, cuffs and pockets.">
-              ایک ہی بٹن سے پاؤ، آدھا یا پونا انچ لکھیں۔ کالر، کف اور جیب کی تفصیل بھی ساتھ رکھیں۔
-            </p>
+      <section class="bench" id="bench" aria-labelledby="measure-heading">
+        <div class="notch">
+          <h2 id="measure-heading" data-en="KAMEEZ  /  MEASUREMENTS">قمیص کا ناپ</h2>
+          <button class="preview" aria-haspopup="dialog">
+            <span data-en="See the app">ایپ میں دیکھیں</span> ↗
+          </button>
+        </div>
+        <div class="plate">
+          <div class="choices">
+            <button data-part="0" aria-pressed="true">
+              <small>01</small><span data-en="Length">لمبائی</span></button
+            ><button data-part="1" aria-pressed="false">
+              <small>02</small><span data-en="Sleeve">بازو</span></button
+            ><button data-part="2" aria-pressed="false">
+              <small>03</small><span data-en="Shoulder">تیرا</span></button
+            ><button data-part="3" aria-pressed="false">
+              <small>04</small><span data-en="Collar">گلا</span></button
+            ><button data-part="4" aria-pressed="false">
+              <small>05</small><span data-en="Chest">چھاتی</span></button
+            ><button data-part="5" aria-pressed="false">
+              <small>06</small><span data-en="Cuff">کف</span>
+            </button>
           </div>
-        </article>
-        <article>
-          <img src="art/book.svg" width="80" height="80" alt="" />
-          <div>
-            <h2 data-en="One number, many fits">ایک نمبر، الگ الگ ناپ</h2>
-            <p
-              data-en="Keep separate measurements for everyone in a family under one phone number."
+          <div class="figure">
+            <svg
+              viewBox="0 0 420 425"
+              class="garment"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
             >
-              ایک فون نمبر پر گھر کے ہر فرد کا ناپ الگ الگ محفوظ کریں۔
-            </p>
+              <defs>
+                <pattern id="warp" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path d="M1 0V4" stroke="#9c927b" opacity=".32" stroke-width=".8" />
+                </pattern>
+                <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path d="M0 4L4 0" stroke="#293d51" opacity=".48" stroke-width="1" />
+                </pattern>
+              </defs>
+              <g
+                class="cloth"
+                fill="#fffbed"
+                stroke="#172c42"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M167 55L104 77 38 271 78 285 126 167 114 393 306 393 294 167 342 285 382 271 316 77 253 55 244 38Q210 27 176 38Z"
+                />
+                <path
+                  d="M167 55L104 77 38 271 78 285 126 167 114 393 306 393 294 167 342 285 382 271 316 77 253 55 244 38Q210 27 176 38Z"
+                  fill="url(#warp)"
+                />
+                <path
+                  fill="url(#shade)"
+                  stroke="none"
+                  d="M104 77Q146 119 126 167L78 285 67 278 112 165Q126 136 104 77M316 77Q270 119 294 167L310 248 294 205 306 393 290 393 281 158Q272 132 316 77M126 167L153 338 137 286 139 388 114 393Z"
+                />
+                <g fill="none">
+                  <path
+                    d="M104 77Q140 120 126 167M316 77Q280 120 294 167M114 378H306M130 292V378M290 292V378"
+                  />
+                  <path
+                    stroke-width="1"
+                    stroke-dasharray="3 3"
+                    d="M109 75Q145 110 130 168M311 75Q275 110 290 168M118 373H302M135 291V374M285 291V374M110 83L165 63M255 63L310 83"
+                  />
+                  <path
+                    d="M97 173L116 123M326 174L307 127M148 243L141 179M271 278L280 185M318 222L302 151M164 303L165 361"
+                    stroke-width=".9"
+                  />
+                </g>
+                <path d="M199 75H221V190L210 199L199 190Z" />
+                <circle cx="210" cy="98" r="3" fill="#e7bf67" stroke-width="1.5" />
+                <circle cx="210" cy="126" r="3" fill="#e7bf67" stroke-width="1.5" />
+                <circle cx="210" cy="154" r="3" fill="#e7bf67" stroke-width="1.5" />
+                <circle cx="210" cy="182" r="3" fill="#e7bf67" stroke-width="1.5" />
+                <g class="pockets">
+                  <path d="M233 136H278V182L256 191 233 182Z M233 145H278" />
+                  <path
+                    d="M237 149V179L256 186 274 179V149"
+                    fill="none"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  />
+                </g>
+                <g class="neck"></g>
+                <g class="cuffs">
+                  <path d="M38 271L78 285 88 261 46 247Z M342 285L382 271 374 247 332 261Z" />
+                  <circle cx="69" cy="272" r="2.3" />
+                  <circle cx="350" cy="272" r="2.3" />
+                </g>
+                <g class="hits" stroke="none" fill="transparent">
+                  <path data-zone="0" d="M123 202H297L306 393H114Z" />
+                  <path
+                    data-zone="1"
+                    d="M104 77Q145 115 126 167L94 244 48 240Z M316 77Q275 115 294 167L326 244 372 240Z"
+                  />
+                  <path data-zone="2" d="M104 77L167 55H253L316 77 289 124H131Z" />
+                  <rect data-zone="3" x="167" y="32" width="86" height="68" />
+                  <rect data-zone="4" x="126" y="124" width="168" height="78" />
+                  <path
+                    data-zone="5"
+                    d="M48 240L94 244 78 285 38 271Z M372 240L326 244 342 285 382 271Z"
+                  />
+                </g>
+                <g class="selection" stroke="#b93021" stroke-width="3" fill="none"></g>
+              </g>
+            </svg>
           </div>
-        </article>
-        <article>
-          <img src="art/camera.svg" width="80" height="80" alt="" />
+          <div class="reading" aria-live="polite" aria-atomic="true">
+            <div class="tag">
+              <span data-en="MEASURE">ناپ نمبر</span> · <span id="partNo">01</span>
+            </div>
+            <h3 id="part-name"></h3>
+            <div class="large" dir="ltr"></div>
+            <div id="description"></div>
+            <div class="kinds" hidden>
+              <button data-kind="0" aria-pressed="true"><span data-en="Classic">کالر</span></button
+              ><button data-kind="1" aria-pressed="false"><span data-en="Band">بین</span></button
+              ><button data-kind="2" aria-pressed="false">
+                <span data-en="Round">گول گلا</span>
+              </button>
+            </div>
+            <div class="rotate"><button id="prev"></button><button id="next"></button></div>
+          </div>
+        </div>
+        <div class="rule"></div>
+      </section>
+      <section class="family">
+        <div class="wrap family-grid">
           <div>
-            <h2 data-en="Bring your old register">پرانا رجسٹر بھی ساتھ</h2>
-            <p data-en="Photograph a paper entry and attach it to the customer’s record.">
-              رجسٹر کے صفحے کی تصویر لیں اور گاہک کے ناپ کے ساتھ لگا دیں۔
+            <h2 data-en="One number, three fits.">ایک نمبر، تین الگ ناپ۔</h2>
+            <p
+              data-en="A father and his sons share a phone number. Keep the father’s previous fit, update each son’s measurements and find all three by searching once."
+            >
+              والد اور دونوں بیٹوں کا فون نمبر ایک ہے۔ والد کا پرانا ناپ رہنے دیں، بیٹوں کے نئے ناپ
+              لکھیں۔ ایک ہی نمبر سے تینوں کو تلاش کریں۔
             </p>
+            <p
+              data-en="Moving from paper? Attach a photo of the old entry to the customer’s record."
+            >
+              پرانے رجسٹر سے ناپ منتقل کرنا ہو تو صفحے کی تصویر لے کر گاہک کے ریکارڈ میں لگا دیں۔
+            </p>
+            <button type="button" class="watch" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#play" /></svg
+              ><span data-en="App demo · 10s">ڈیمو · ۱۰ سیکنڈ</span>
+            </button>
           </div>
-        </article>
+          <div class="paper">
+            <div class="folio">
+              <b data-en="Family register">خاندانی رجسٹر</b><bdi dir="ltr">№ 042</bdi>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th data-en="Name">نام</th>
+                  <th data-en="Length">لمبائی</th>
+                  <th data-en="Sleeve">بازو</th>
+                  <th data-en="Shoulder">تیرا</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-en="Yousaf">یوسف</th>
+                  <td><bdi dir="ltr">41″</bdi></td>
+                  <td><bdi dir="ltr">24½″</bdi></td>
+                  <td><bdi dir="ltr">18″</bdi></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-en="Ali">علی</th>
+                  <td><bdi dir="ltr">43½″</bdi></td>
+                  <td><bdi dir="ltr">25″</bdi></td>
+                  <td><bdi dir="ltr">20″</bdi></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-en="Hasan">حسن</th>
+                  <td><bdi dir="ltr">33″</bdi></td>
+                  <td><bdi dir="ltr">20½″</bdi></td>
+                  <td><bdi dir="ltr">15½″</bdi></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="sample" data-en="Sample measurements in inches">نمونہ، ناپ انچ میں</div>
+          </div>
+        </div>
       </section>
       <section class="info wrap" id="install">
-        <h2 data-en="How to install">انسٹال کرنے کا طریقہ</h2>
+        <div>
+          <h2 data-en="How to install">انسٹال کرنے کا طریقہ</h2>
+          <p class="edition" dir="ltr">
+            Naap 1.0.0 &nbsp; / &nbsp; Android 7+ &nbsp; / &nbsp; 39.5 MB
+          </p>
+        </div>
         <div>
           <ol>
             <li data-en="On your Android phone, tap Download APK and open Naap.apk from Downloads.">
@@ -214,10 +339,43 @@
         </div>
       </section>
     </main>
-    <footer class="wrap">
-      <a href="#top" class="brand" dir="ltr"
-        ><img src="art/logo.svg" height="32" width="32" alt="" />Naap</a
+    <footer>
+      <a href="#top" class="mark" dir="ltr">Naap<span aria-hidden="true">✦</span></a
+      ><a href="#faq" data-en="FAQs">عام سوالات</a
       ><a href="#top" data-en="Back to top ↑">اوپر جائیں ↑</a>
     </footer>
+    <dialog id="film">
+      <button class="close" autofocus>×</button>
+      <div class="visual" id="demo" role="group" aria-label="ناپ کی جھلک">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="status" dir="ltr">
+              <strong>9:41</strong><i></i
+              ><svg viewBox="0 0 50 14">
+                <path d="M1 12h13V1Z" fill="currentColor" stroke="none" />
+                <path d="M19 4q6-5 12 0m-10 3q4-3 8 0m-6 3q2-1.6 4 0" />
+                <rect x="36" y="3" width="12" height="8" rx="1" />
+                <path d="M39 7h6" stroke-width="4" />
+              </svg>
+            </div>
+            <div id="stage"></div>
+            <div class="homebar"></div>
+          </div>
+        </div>
+        <div class="player" dir="ltr">
+          <button type="button" id="toggle">
+            <svg><use href="#pause" /></svg>
+          </button>
+          <div class="track"><div id="progress"></div></div>
+          <span id="timer">0:00 / 0:10</span>
+        </div>
+        <span
+          class="sr"
+          data-en="The demo shows a tailor saving a 43½-inch length under a customer’s name and finding it again in the register."
+          >ڈیمو میں درزی گاہک کے نام سے ساڑھے ۴۳ انچ لمبائی محفوظ کر کے رجسٹر میں دوبارہ دیکھتا
+          ہے۔</span
+        >
+      </div>
+    </dialog>
   </body>
 </html>

@@ -2,7 +2,18 @@
 
 An Urdu-first measurement register for tailors. The goal is to keep a shop working offline and make its register recoverable if a phone or paper notebook is lost.
 
-## Try the preview
+## Live phone preview
+
+The mobile folder contains the Expo SDK 58 TypeScript home screen preview. The existing HTML design preview is separate.
+
+1. Install Expo Go compatible with SDK 58 from https://expo.dev/go on your phone. Connect both devices to the same trusted Wi-Fi.
+2. From the repository root run `cd mobile`. On a fresh checkout install dependencies with `npm ci`.
+3. Run `npm start -- --go --lan` and scan the terminal QR code using Expo Go on Android.
+4. Look for the Urdu home screen with three illustrated actions. Buttons show preview messages only. Save changes to `mobile/App.tsx` to see Fast Refresh. Keep Metro running while testing. Press Ctrl+C in its terminal to stop it.
+
+If Windows blocks the connection, allow Node.js on your trusted private network only. Avoid public Wi-Fi and guest networks with client isolation.
+
+## Try the HTML preview
 
 Download the repository, extract it and open [preview/index.html](preview/index.html) in a browser. Keep the folders together. No installation or network connection is needed.
 
@@ -15,6 +26,6 @@ Download the repository, extract it and open [preview/index.html](preview/index.
 
 ## Project status
 
-The production stack, hosting, billing provider and release channel are open decisions. The files under preview are a design reference. See [product requirements](docs/product.md) and [in-app updates](docs/updates.md).
+React Native with Expo is the mobile framework. Hosting, billing and release channels remain open. The files under preview are a design reference. See [product requirements](docs/product.md) and [in-app updates](docs/updates.md).
 
 The [app icon](assets/Naap-icon.svg) is available as SVG and PNG. Third-party notices for Lucide and Noto Sans Arabic are in [licenses](licenses/).

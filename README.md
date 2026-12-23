@@ -33,3 +33,5 @@ React Native with Expo is the mobile framework. Hosting, billing and release cha
 The [app icon](assets/Naap-icon.svg) is available as SVG and PNG. Third-party notices for Lucide and Noto Sans Arabic are in [licenses](licenses/).
 
 See [manual activation](docs/activation.md) for live subscription checks, operator commands and deployment. Expo Go defaults to the demo. Release builds require activation.
+
+[Android download site](https://naap.fahadbinnasir.tech/) · [English](https://naap.fahadbinnasir.tech/?lang=en) · [Release procedure](docs/downloads.md)

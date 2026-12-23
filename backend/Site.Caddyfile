@@ -1,0 +1,19 @@
+{
+    admin off
+    persist_config off
+}
+:8080 {
+    root * /srv
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'none'"
+        Cache-Control "no-cache"
+    }
+    header /Naap.apk {
+        Content-Type application/vnd.android.package-archive
+        Content-Disposition "attachment; filename=Naap.apk"
+    }
+    file_server
+}

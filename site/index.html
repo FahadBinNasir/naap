@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8f1" />
+    <title>ناپ — درزی کا رجسٹر | Naap for Android</title>
+    <meta
+      name="description"
+      content="گاہکوں کے ناپ اور آرڈر اپنے فون پر محفوظ کریں۔ Naap is an Urdu and English tailoring register for Android."
+    />
+    <link rel="icon" href="art/logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body id="top">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="download" viewBox="0 0 24 24">
+          <path d="M12 2v13m-5-5 5 5 5-5M3 15v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5" />
+        </symbol>
+        <symbol id="world" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4.3" ry="9.5" />
+          <path d="M3 12h18" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="M7 4v16l13-8Z" fill="currentColor" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+          <path d="M8 5v14M16 5v14" stroke-width="4" />
+        </symbol>
+      </defs>
+    </svg>
+    <header class="wrap">
+      <a class="brand" href="#top" dir="ltr"
+        ><img src="art/logo.svg" width="42" height="42" alt="" />Naap</a
+      >
+      <nav>
+        <a href="#install" data-en="How to install">انسٹال کرنے کا طریقہ</a
+        ><a href="#faq" data-en="FAQs">عام سوالات</a>
+      </nav>
+      <button id="language" type="button" dir="ltr">
+        <svg><use href="#world" /></svg><span lang="en">English</span>
+      </button>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="eyebrow">
+            <svg viewBox="0 0 78 16">
+              <path d="M1 8h30" stroke-dasharray="3 4" />
+              <path d="M77 8Q34 3 34 8T77 8Z" fill="currentColor" />
+              <path d="M37 8h7" stroke="var(--paper)" /></svg
+            ><span data-en="For tailors in Pakistan">پاکستان کے درزیوں کے لیے</span>
+          </div>
+          <h1>
+            <span data-en="Your tailoring">درزی کا رجسٹر</span
+            ><span data-en="register,">اب آپ کی</span><em data-en="in your pocket.">جیب میں۔</em>
+          </h1>
+          <p
+            class="lead"
+            data-en="Save measurements, find a customer by name or phone, and track orders through delivery. Keep working offline, in Urdu or English."
+          >
+            ناپ محفوظ کریں، نام یا فون نمبر سے گاہک ڈھونڈیں اور آرڈر کا حساب رکھیں۔ انٹرنیٹ کے بغیر
+            بھی کام کریں، اردو یا انگریزی میں۔
+          </p>
+          <div class="actions">
+            <a class="cta" href="/Naap.apk" download="Naap.apk"
+              ><svg><use href="#download" /></svg
+              ><span data-en="Download APK">اے پی کے ڈاؤن لوڈ کریں</span></a
+            >
+            <button id="watch">
+              <svg><use href="#play" /></svg><span data-en="Watch 10s demo">۱۰ سیکنڈ کا ڈیمو</span>
+            </button>
+          </div>
+          <div class="meta">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+              <path
+                d="M1 18a11 11 0 0 1 5-9l-2-4 1.3-.7 2.1 4a12 12 0 0 1 9.2 0l2.1-4L20 5l-2 4a11 11 0 0 1 5 9Z"
+                fill="currentColor"
+                stroke="none"
+              />
+              <path d="M7 14h.1M17 14h.1" stroke="var(--paper)" stroke-width="2.2" /></svg
+            ><bdi dir="ltr" id="version">Android 7+ · v1.0.0 · 39.5 MB</bdi
+            ><span class="dot" aria-hidden="true">·</span
+            ><a href="#activation" data-en="Paid activation">ماہانہ فیس ضروری ہے</a>
+          </div>
+        </div>
+        <div class="visual" id="demo" role="group" aria-label="ناپ کی جھلک">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="status" dir="ltr">
+                <strong>9:41</strong><i></i
+                ><svg viewBox="0 0 50 14">
+                  <path d="M1 12h13V1Z" fill="currentColor" stroke="none" />
+                  <path d="M19 4q6-5 12 0m-10 3q4-3 8 0m-6 3q2-1.6 4 0" />
+                  <rect x="36" y="3" width="12" height="8" rx="1" />
+                  <path d="M39 7h6" stroke-width="4" />
+                </svg>
+              </div>
+              <div id="stage"></div>
+              <div class="homebar"></div>
+            </div>
+          </div>
+          <div class="player" dir="ltr">
+            <button type="button" id="toggle">
+              <svg><use href="#pause" /></svg>
+            </button>
+            <div class="track"><div id="progress"></div></div>
+            <span id="timer">0:00 / 0:10</span>
+          </div>
+          <span
+            class="sr"
+            data-en="The demo shows a tailor saving a 43½-inch length under a customer’s name and finding it again in the register."
+            >ڈیمو میں درزی گاہک کے نام سے ساڑھے ۴۳ انچ لمبائی محفوظ کر کے رجسٹر میں دوبارہ دیکھتا
+            ہے۔</span
+          >
+        </div>
+      </section>
+      <div class="ruler wrap" aria-hidden="true"></div>
+      <section class="features wrap">
+        <article>
+          <img src="art/shirt.svg" width="80" height="80" alt="" />
+          <div>
+            <h2 data-en="Down to ¼ inch">چوتھائی انچ تک</h2>
+            <p data-en="Enter ¼, ½ or ¾ in a tap. Keep notes on collars, cuffs and pockets.">
+              ایک ہی بٹن سے پاؤ، آدھا یا پونا انچ لکھیں۔ کالر، کف اور جیب کی تفصیل بھی ساتھ رکھیں۔
+            </p>
+          </div>
+        </article>
+        <article>
+          <img src="art/book.svg" width="80" height="80" alt="" />
+          <div>
+            <h2 data-en="One number, many fits">ایک نمبر، الگ الگ ناپ</h2>
+            <p
+              data-en="Keep separate measurements for everyone in a family under one phone number."
+            >
+              ایک فون نمبر پر گھر کے ہر فرد کا ناپ الگ الگ محفوظ کریں۔
+            </p>
+          </div>
+        </article>
+        <article>
+          <img src="art/camera.svg" width="80" height="80" alt="" />
+          <div>
+            <h2 data-en="Bring your old register">پرانا رجسٹر بھی ساتھ</h2>
+            <p data-en="Photograph a paper entry and attach it to the customer’s record.">
+              رجسٹر کے صفحے کی تصویر لیں اور گاہک کے ناپ کے ساتھ لگا دیں۔
+            </p>
+          </div>
+        </article>
+      </section>
+      <section class="info wrap" id="install">
+        <h2 data-en="How to install">انسٹال کرنے کا طریقہ</h2>
+        <div>
+          <ol>
+            <li data-en="On your Android phone, tap Download APK and open Naap.apk from Downloads.">
+              اپنے اینڈرائیڈ فون پر ڈاؤن لوڈ کا بٹن دبائیں۔ ڈاؤن لوڈز میں Naap.apk کھولیں۔
+            </li>
+            <li
+              data-en="If Android asks, allow installation from this browser or file manager. Tap Install, then turn that permission off again."
+            >
+              اگر فون اجازت مانگے تو اسی براؤزر یا فائل مینیجر سے ایپ انسٹال کرنے کی اجازت دیں۔
+              انسٹال کرنے کے بعد یہ اجازت واپس بند کر دیں۔
+            </li>
+            <li
+              id="activation"
+              data-en="Naap requires a paid monthly subscription. After payment is confirmed, get a one-time code from the person who set up your shop. Connect to the internet and enter the code."
+            >
+              ناپ استعمال کرنے کے لیے ماہانہ فیس ضروری ہے۔ ادائیگی کی تصدیق کے بعد اپنی دکان کا
+              اکاؤنٹ بنانے والے سے ایک بار استعمال کا کوڈ لیں۔ انٹرنیٹ آن کر کے کوڈ درج کریں۔
+            </li>
+          </ol>
+          <a href="/Naap.apk" class="textlink" download="Naap.apk"
+            ><svg><use href="#download" /></svg
+            ><span data-en="Download Naap for Android">اینڈرائیڈ کے لیے ناپ ڈاؤن لوڈ کریں</span></a
+          >
+        </div>
+      </section>
+      <section id="faq" class="info wrap">
+        <h2 data-en="Common questions">عام سوالات</h2>
+        <div>
+          <details>
+            <summary data-en="Can I work without internet?">
+              کیا انٹرنیٹ کے بغیر کام ہو سکتا ہے؟
+            </summary>
+            <p
+              data-en="After an online check you can edit for up to 24 hours, or until your subscription ends if sooner. Reconnect to refresh access. You can still view and export saved records."
+            >
+              آن لائن تصدیق کے بعد ۲۴ گھنٹے تک یا فیس کی مدت ختم ہونے تک، جو پہلے ہو، آپ ناپ لکھ
+              سکتے ہیں۔ دوبارہ تصدیق کے لیے انٹرنیٹ آن کریں۔ پرانے ناپ دیکھنے اور ان کی نقل بنانے کی
+              سہولت برقرار رہتی ہے۔
+            </p>
+          </details>
+          <details>
+            <summary data-en="What if I lose my phone?">فون گم ہو جائے تو کیا کروں؟</summary>
+            <p
+              data-en="Records stay on your phone. Use More → Back up regularly, save the encrypted file off your phone and keep its recovery key separately. You need both to restore. There is no automatic cloud backup."
+            >
+              ناپ آپ کے فون میں رہتے ہیں۔ مزید میں جا کر باقاعدگی سے نقل بنائیں۔ فائل فون سے باہر
+              اور خفیہ کوڈ الگ محفوظ رکھیں۔ ناپ واپس لانے کے لیے دونوں ضروری ہیں۔ خودکار آن لائن نقل
+              نہیں بنتی۔
+            </p>
+          </details>
+          <details>
+            <summary data-en="How do I renew?">اگلے مہینے کی فیس کیسے دوں؟</summary>
+            <p
+              data-en="Confirm payment with your Naap contact, then open More → Monthly fee and tap Refresh payment while online. You only need a new code when pairing a phone again."
+            >
+              ناپ کے نمائندے سے ادائیگی کی تصدیق کروائیں۔ انٹرنیٹ آن کریں، مزید میں ماہانہ فیس
+              کھولیں اور دوبارہ چیک کریں۔ نیا کوڈ صرف فون دوبارہ چلانے پر چاہیے۔
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#top" class="brand" dir="ltr"
+        ><img src="art/logo.svg" height="32" width="32" alt="" />Naap</a
+      ><a href="#top" data-en="Back to top ↑">اوپر جائیں ↑</a>
+    </footer>
+  </body>
+</html>

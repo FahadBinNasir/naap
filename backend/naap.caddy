@@ -1,0 +1,9 @@
+naap.fahadbinnasir.tech {
+    @api path /health /v1 /v1/*
+    handle @api {
+        reverse_proxy naap-ledger:8787
+    }
+    handle {
+        reverse_proxy naap-site:8080
+    }
+}

@@ -18,3 +18,7 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+*.apk
+*.aab
+*.idsig

@@ -20,6 +20,23 @@ services:
     networks:
       proxy:
         aliases: [naap-ledger]
+  web:
+    image: caddy:2-alpine
+    cap_add: [NET_BIND_SERVICE]
+    tmpfs:
+      - /data:uid=1000,gid=1000,mode=0700,size=4m
+    user: "1000:1000"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 96m
+    volumes:
+      - ./site:/srv:ro
+      - ./Site.Caddyfile:/etc/caddy/Caddyfile:ro
+    networks:
+      proxy:
+        aliases: [naap-site]
 networks:
   proxy:
     external: true
